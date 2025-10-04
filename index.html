@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de Reservas - Bienestar Universitario</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container my-5">
+  <h2 class="mb-4">Reserva de Actividades Culturales</h2>
+
+  <form id="reservaForm" class="card p-4 mb-4 shadow-sm">
+    <div class="mb-3">
+      <label for="nombre" class="form-label">Nombre Completo</label>
+      <input type="text" id="nombre" class="form-control" placeholder="Ejemplo: Juan Pérez" required>
+      <div class="invalid-feedback">
+        El nombre solo debe contener letras y espacios, sin números ni símbolos.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="matricula" class="form-label">Código de Matrícula</label>
+      <input type="text" id="matricula" class="form-control" maxlength="8" pattern="[A-Za-z0-9]{8}" 
+             placeholder="Ejemplo: 12345678" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="actividad" class="form-label">Tipo de Actividad</label>
+      <select id="actividad" class="form-select" required>
+        <option value="">Seleccione una actividad</option>
+        <option value="Teatro">Teatro</option>
+        <option value="Taller de Dibujo">Taller de Dibujo</option>
+        <option value="Club de Lectura">Club de Lectura</option>
+        <option value="Excursión Cultural">Excursión Cultural</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="fecha" class="form-label">Fecha</label>
+      <input type="date" id="fecha" class="form-control" required>
+    </div>
+
+  <div class="row g-2">
+    <div class="col-6">
+      <button type="submit" class="btn btn-primary w-100" id="guardarBtn">Guardar Reserva</button>
+    </div>
+    <div class="col-6">
+      <button type="button" class="btn btn-warning w-100" id="limpiarBtn">Limpiar</button>
+    </div>
+  </div>
+
+  <!-- Botón Cancelar aparte -->
+  <div class="mt-2" id="cancelarContainer" style="display: none;">
+    <button type="reset" class="btn btn-secondary w-100" id="cancelarBtn">Cancelar</button>
+  </div>
+</form>
+
+  <!-- Tabla -->
+<div class="table-responsive">
+  <table class="table table-bordered shadow-sm table-striped align-middle">
+    <thead class="table-primary"> <!-- CAMBIÉ DE table-dark A table-primary -->
+      <tr>
+        <th>Nombre</th>
+        <th>Matrícula</th>
+        <th>Actividad</th>
+        <th>Fecha</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tablaReservas" class="table-light"> <!-- COLOR MÁS CLARO PARA EL CUERPO -->
+      <!-- Filas generadas dinámicamente -->
+    </tbody>
+  </table>
+</div>
+
+<!--Toast-->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+  <div id="toastExito" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body">
+        ¡Registro guardado exitosamente!
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal-->
+<div class="modal fade" id="modalEliminar" tabindex="-1" aria-labelledby="modalEliminarLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title" id="modalEliminarLabel">Confirmar Eliminación</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        ¿Estás seguro de que deseas eliminar esta reserva?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="confirmarEliminarBtn">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
